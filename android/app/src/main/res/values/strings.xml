@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Lucky Spinner</string>
+    <string name="title_activity_main">Lucky Spinner</string>
+    <string name="package_name">com.pritamray.luckyspinner</string>
+    <string name="custom_url_scheme">com.pritamray.luckyspinner</string>
+</resources>
