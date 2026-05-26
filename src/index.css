@@ -1,0 +1,161 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --color-bg: 15 15 25;
+    --color-surface: 22 22 38;
+    --color-surface2: 30 30 50;
+    --color-border: 60 60 100;
+    --color-text: 240 240 255;
+    --color-text-muted: 140 140 180;
+    --color-accent: 139 92 246;
+    --color-accent2: 236 72 153;
+    --color-glow: 139 92 246;
+  }
+
+  [data-theme="light"] {
+    --color-bg: 248 248 255;
+    --color-surface: 255 255 255;
+    --color-surface2: 240 240 252;
+    --color-border: 200 200 230;
+    --color-text: 20 20 40;
+    --color-text-muted: 100 100 140;
+    --color-accent: 109 62 216;
+    --color-accent2: 206 42 123;
+    --color-glow: 109 62 216;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: rgb(var(--color-bg));
+    color: rgb(var(--color-text));
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+}
+
+@layer utilities {
+  .glass {
+    background: rgba(var(--color-surface), 0.7);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid rgba(var(--color-border), 0.3);
+  }
+
+  .glow {
+    box-shadow: 0 0 20px rgba(var(--color-glow), 0.4),
+                0 0 40px rgba(var(--color-glow), 0.2),
+                0 0 80px rgba(var(--color-glow), 0.1);
+  }
+
+  .glow-text {
+    text-shadow: 0 0 20px rgba(var(--color-glow), 0.8),
+                 0 0 40px rgba(var(--color-glow), 0.4);
+  }
+
+  .neon-border {
+    border: 1px solid rgba(139, 92, 246, 0.5);
+    box-shadow: 0 0 10px rgba(139, 92, 246, 0.3),
+                inset 0 0 10px rgba(139, 92, 246, 0.1);
+  }
+
+  .gradient-text {
+    background: linear-gradient(135deg, #a78bfa, #ec4899, #f59e0b);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .spinner-pointer {
+    filter: drop-shadow(0 0 8px rgba(251, 191, 36, 0.8))
+            drop-shadow(0 0 16px rgba(251, 191, 36, 0.4));
+  }
+
+  .wheel-glow {
+    filter: drop-shadow(0 0 20px rgba(139, 92, 246, 0.5))
+            drop-shadow(0 0 40px rgba(236, 72, 153, 0.25));
+  }
+
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(139, 92, 246, 0.4) transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: rgba(139, 92, 246, 0.4);
+    border-radius: 9999px;
+  }
+}
+
+/* Animated gradient background */
+.animated-bg {
+  background: 
+    radial-gradient(ellipse at 20% 50%, rgba(139, 92, 246, 0.12) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(236, 72, 153, 0.12) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 80%, rgba(59, 130, 246, 0.08) 0%, transparent 50%),
+    rgb(var(--color-bg));
+}
+
+/* Spin button glow pulse */
+@keyframes spinPulse {
+  0%, 100% { box-shadow: 0 0 20px rgba(139, 92, 246, 0.5), 0 0 40px rgba(139, 92, 246, 0.3), 0 4px 24px rgba(0,0,0,0.4); }
+  50% { box-shadow: 0 0 30px rgba(236, 72, 153, 0.7), 0 0 60px rgba(236, 72, 153, 0.4), 0 4px 24px rgba(0,0,0,0.4); }
+}
+
+.spin-btn-idle {
+  animation: spinPulse 2.5s ease-in-out infinite;
+}
+
+/* Spinner pointer glow */
+.spinner-pointer svg {
+  animation: pointerGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes pointerGlow {
+  from { filter: drop-shadow(0 0 6px rgba(251,191,36,0.6)) drop-shadow(0 0 12px rgba(251,191,36,0.3)); }
+  to   { filter: drop-shadow(0 0 12px rgba(251,191,36,1))  drop-shadow(0 0 24px rgba(251,191,36,0.6)); }
+}
+
+/* Input styles */
+input:focus, select:focus, textarea:focus {
+  outline: none;
+}
+
+input[type="color"] {
+  cursor: pointer;
+  border: none;
+  padding: 0;
+  background: none;
+}
+
+/* Drag handle cursor */
+.drag-handle {
+  cursor: grab;
+  touch-action: none;
+}
+.drag-handle:active {
+  cursor: grabbing;
+}
+
+/* Number input arrows cleanup */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  opacity: 0.4;
+}
